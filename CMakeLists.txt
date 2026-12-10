@@ -1179,6 +1179,12 @@ if(BUILD_BENCHMARKS)
     target_include_directories(xbenchmark PRIVATE include .)
 
     target_link_libraries(xbenchmark ${LIQUID_TARGETS})
+
+    add_executable(accelerator_bench
+        benchmark/accelerator/main.c
+        benchmark/accelerator/cpu.c
+        )
+    target_link_libraries(accelerator_bench PRIVATE ${LIBNAME})
 endif(BUILD_BENCHMARKS)
 
 
